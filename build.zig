@@ -7,19 +7,12 @@ pub fn build(b: *std.Build) void {
     const optimize = b.standardOptimizeOption(.{});
 
     const submodules = .{
-        .hardware = b.addModule("hardware", .{
-            .root_source_file = b.path("src/hardware/root.zig"),
-            .target = target,
-            .optimize = optimize,
-        }),
         .fenster = b.addModule("fenster", .{
             .root_source_file = b.path("src/fenster/root.zig"),
             .target = target,
             .optimize = optimize,
         }),
     };
-
-    submodules.hardware.addImport("fenster", submodules.fenster);
 
     const exe_mod = b.createModule(.{
         .root_source_file = b.path("src/main.zig"),

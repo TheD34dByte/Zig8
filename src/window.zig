@@ -1,12 +1,12 @@
 const std = @import("std");
 const fenster = @import("fenster");
-const hardware = @import("hardware");
+const display = @import("display.zig");
 
 pub var window: fenster.Fenster = .{
     .title = "Zig8",
-    .width = hardware.display.WIDTH,
-    .height = hardware.display.HEIGHT,
-    .buf = &hardware.display.buffer,
+    .width = display.WIDTH,
+    .height = display.HEIGHT,
+    .buf = &display.buffer,
     .keys = @splat(0),
     .mod = 0,
     .x = 0,
